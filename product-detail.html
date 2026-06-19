@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ambica Internationals - Product Details</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/product-detail.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-topbar">
+      <div class="container">
+        <div class="topbar-content">
+          <div class="topbar-left">
+            <span>📞 +91 9820117420</span>
+            <span>✉️ contact@ambicainternationals.com</span>
+          </div>
+          <div class="topbar-right">
+            <span>🕐 Mon - Sat: 9:30 AM – 6:30 PM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="navbar-main">
+      <div class="container">
+        <div class="navbar-inner">
+          <a href="index.html" class="navbar-logo">
+            <div class="logo-text">
+              <div class="logo-header-row">
+                <span class="logo-brand">AMBICA</span>
+                <span class="logo-brand-sub">INTERNATIONALS</span>
+              </div>
+              <span class="logo-tagline">Authorized RIELLO Burners Dealer</span>
+            </div>
+          </a>
+          <ul class="navbar-links">
+            <li><a href="index.html" class="nav-link active">Home</a></li>
+            <li><a href="about.html" class="nav-link">About Us</a></li>
+            <li class="has-dropdown">
+              <a href="products.html" class="nav-link nav-btn">Products <span class="chevron"><i class="fas fa-chevron-down" style="font-size:10px;margin-left:4px;"></i></span></a>
+              <div class="dropdown-menu">
+                <!-- Populated by JS -->
+              </div>
+            </li>
+            <li><a href="contact.html" class="nav-link">Contact Us</a></li>
+          </ul>
+          <div class="navbar-right-cta">
+            <a href="tel:+919820117420" class="navbar-phone-link"><i class="fas fa-phone-alt"></i><span>+91 9820117420</span></a>
+            <a href="contact.html" class="btn btn-primary btn-quote">Get a Quote</a>
+          </div>
+          <button class="hamburger"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+    <div class="mobile-menu">
+      <ul>
+        <li><a href="index.html" class="mobile-link">Home</a></li>
+        <li><a href="about.html" class="mobile-link">About Us</a></li>
+        <li>
+          <a href="products.html" class="mobile-link">Products</a>
+          <div class="mobile-submenu"></div>
+        </li>
+        <li><a href="contact.html" class="mobile-link">Contact Us</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  
+    <div class="product-detail-page">
+      <!-- Breadcrumb -->
+      <div class="detail-breadcrumb">
+        <div class="container">
+          <div class="breadcrumb-inner">
+            <a href="index.html">Home</a>
+            <span class="bc-sep">›</span>
+            <a href="products.html">Products</a>
+            <span class="bc-sep">›</span>
+            <a href="#" id="bc-category">Category</a>
+            <span class="bc-sep">›</span>
+            <span class="bc-current" id="bc-name">Product Name</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div id="loading-indicator" class="loading-container" style="min-height: 50vh; padding-top: 120px;">
+          <div class="spinner"></div>
+          <p style="color: var(--text-secondary)">Loading product...</p>
+        </div>
+        
+        <div id="error-indicator" class="loading-container" style="display: none; min-height: 50vh; padding-top: 120px;">
+          <div style="font-size: 64px; margin-bottom: 16px;">❌</div>
+          <h2>Product not found</h2>
+          <a href="products.html" class="btn btn-primary" style="margin-top: 16px;">← Back to Products</a>
+        </div>
+
+        <div id="product-content" style="display: none;">
+          <div class="detail-main">
+            <!-- Image Gallery -->
+            <div class="detail-gallery">
+              <div class="main-image-wrap">
+                  <img id="main-image" src="" alt="Product" class="main-image" style="cursor: pointer;" onerror="this.src='assets/placeholder.png'">
+                <div class="img-badge" id="product-brand">RIELLO</div>
+              </div>
+              <div class="thumbnails" id="thumbnails-container"></div>
+            </div>
+
+            <!-- Product Info -->
+            <div class="detail-info">
+              <div class="detail-brand">
+                <div class="detail-brand-logo">RIELLO</div>
+                <span class="detail-brand-tag">Energy For Life</span>
+              </div>
+
+              <h1 class="detail-name" id="product-name">Product Name</h1>
+              <p class="detail-short-desc" id="product-short-desc"></p>
+
+              <!-- Quick Features -->
+              <div class="detail-quick-features">
+                <div class="qf-item"><div class="qf-icon"><i class="fas fa-bolt" style="color: var(--primary)"></i></div><span>High Efficiency</span></div>
+                <div class="qf-item"><div class="qf-icon"><i class="fas fa-leaf" style="color: var(--green)"></i></div><span>Low Emissions</span></div>
+                <div class="qf-item"><div class="qf-icon"><i class="fas fa-shield-alt" style="color: var(--primary)"></i></div><span>Reliable Performance</span></div>
+                <div class="qf-item"><div class="qf-icon"><i class="fas fa-wrench" style="color: var(--green)"></i></div><span>Easy Maintenance</span></div>
+              </div>
+
+              <!-- Applications & Fuel -->
+              <div class="detail-specs-quick" id="specs-quick"></div>
+
+              <div class="detail-power-badge" id="power-badge" style="display: none;"></div>
+
+              <!-- CTA Buttons -->
+              <div class="detail-cta">
+                <a id="btn-enquire" href="contact.html" class="btn btn-primary detail-btn">
+                  <span>Enquire Now</span> <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="contact.html" class="btn btn-outline detail-btn">
+                  <span>Request a Quote</span> <i class="fas fa-file-invoice"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabs Section -->
+          <div class="detail-tabs-section">
+            <div class="detail-tabs" id="tabs-container">
+              <button class="detail-tab active" data-target="overview">Overview</button>
+              <button class="detail-tab" data-target="features" id="tab-features" style="display: none;">Features</button>
+              <button class="detail-tab" data-target="specs" id="tab-specs" style="display: none;">Specifications</button>
+              <button class="detail-tab" data-target="applications" id="tab-apps" style="display: none;">Applications</button>
+            </div>
+
+            <div class="detail-tab-content">
+              <!-- Overview -->
+              <div class="tab-pane active" id="pane-overview">
+                <div class="tab-overview">
+                  <div class="overview-left">
+                    <p class="overview-desc" id="overview-desc"></p>
+                    <div class="overview-why">
+                      <h3 id="why-choose-title">Why Choose This?</h3>
+                      <ul>
+                        <li><i class="fas fa-check-circle" style="color: var(--green); margin-right: 8px;"></i> Proven Riello technology</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--green); margin-right: 8px;"></i> Optimized for efficiency and savings</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--green); margin-right: 8px;"></i> Worldwide support and availability</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--green); margin-right: 8px;"></i> Ideal for continuous operation</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Features -->
+              <div class="tab-pane" id="pane-features" style="display: none;">
+                <div class="tab-features">
+                  <div class="features-grid" id="features-grid"></div>
+                </div>
+              </div>
+
+              <!-- Specifications -->
+              <div class="tab-pane" id="pane-specs" style="display: none;">
+                <div class="tab-specs">
+                  <h3>Technical Specifications</h3>
+                  <table class="specs-table">
+                    <tbody id="specs-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Applications -->
+              <div class="tab-pane" id="pane-applications" style="display: none;">
+                <div class="tab-applications">
+                  <div class="apps-grid" id="apps-grid"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom CTA -->
+      <div class="detail-cta-bar">
+        <div class="container">
+          <div class="detail-cta-content">
+            <div>
+              <h3>Need Help Choosing the Right Burner?</h3>
+              <p>Our experts are here to help you find the perfect solution for your application.</p>
+            </div>
+            <div class="detail-cta-actions">
+              <a href="contact.html" class="btn btn-primary">
+                <span>Contact Us Today</span> <i class="fas fa-arrow-right"></i>
+              </a>
+              <a href="tel:+919820117420" class="btn btn-outline"><i class="fas fa-phone-alt" style="margin-right: 6px;"></i> +91 98201 17420</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fullscreen Modal -->
+      <div id="fullscreen-modal" class="fullscreen-modal" style="display: none;">
+        <button class="close-fullscreen" id="close-modal"><i class="fas fa-times"></i></button>
+        <img id="fullscreen-img" src="" alt="Fullscreen">
+      </div>
+    </div>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Column -->
+        <div class="footer-col brand-col">
+          <h3 class="footer-brand-title">AMBICA INTERNATIONALS</h3>
+          <p class="footer-brand-subtitle">Authorized Dealer for Riello Burners</p>
+          <p class="footer-brand-tagline">Powering Efficiency, Delivering Reliability.</p>
+          
+          <div class="footer-social-links">
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon-circle" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://wa.me/919376196260" target="_blank" rel="noopener noreferrer" class="social-icon-circle" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="mailto:contact@ambicainternationals.com" class="social-icon-circle" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          </div>
+
+          <div class="riello-footer-badge">
+            <span class="rfb-title">RIELLO</span>
+            <span class="rfb-text">AUTHORIZED DEALER</span>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="products.html?cat=spare-parts">Spare Parts</a></li>
+            <li><a href="contact.html">Services</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Our Products -->
+        <div class="footer-col">
+          <h4 class="footer-heading">Our Products</h4>
+          <ul class="footer-links-list">
+            <li><a href="products.html?cat=burners">Riello Burners</a></li>
+            <li><a href="products.html?cat=steam-boilers">Boilers</a></li>
+            <li><a href="products.html?cat=thermic-fluid-heaters">Thermic Fluid Heaters</a></li>
+            <li><a href="products.html?cat=spare-parts">Spare Parts</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Us -->
+        <div class="footer-col">
+          <h4 class="footer-heading">Contact Us</h4>
+          <ul class="footer-contact-list">
+            <li>
+              <span class="footer-contact-icon"><i class="fas fa-phone-alt"></i></span>
+              <span class="footer-contact-text">
+                <a href="tel:+919376196260">+91 93761 96260</a>
+              </span>
+            </li>
+            <li>
+              <span class="footer-contact-icon"><i class="fas fa-phone-alt"></i></span>
+              <span class="footer-contact-text">
+                <a href="tel:+919426171496">+91 94261 71496</a>
+              </span>
+            </li>
+            <li>
+              <span class="footer-contact-icon"><i class="fas fa-envelope"></i></span>
+              <span class="footer-contact-text">
+                <a href="mailto:pranavjoshi2008@yahoo.in">pranavjoshi2008@yahoo.in</a><br>
+                <a href="mailto:ambicaintl@gmail.com">ambicaintl@gmail.com</a><br>
+                <a href="mailto:contact@ambicainternationals.com">contact@ambicainternationals.com</a>
+              </span>
+            </li>
+            <li>
+              <span class="footer-contact-icon"><i class="fas fa-map-marker-alt"></i></span>
+              <span class="footer-contact-text">
+                4B, GF, Benonate Complex, Opp. Sabarmati Police Station, Sabarmati, Ahmedabad – 380005
+              </span>
+            </li>
+            <li>
+              <span class="footer-contact-icon"><i class="fas fa-percent"></i></span>
+              <span class="footer-contact-text">
+                <strong>GSTIN:</strong> 24AAHP2816C1ZE
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Newsletter Subscription -->
+        <div class="footer-col newsletter-col">
+          <h4 class="footer-heading">Newsletter</h4>
+          <p class="footer-brand-tagline" style="margin-bottom: 16px; font-size: 13px;">
+            Subscribe to get updates on our latest products and offers.
+          </p>
+          <form class="newsletter-form-new" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+            <input type="email" placeholder="Enter your email" required class="newsletter-input-new" />
+            <button type="submit" class="newsletter-btn-new" aria-label="Subscribe">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-bottom-bar">
+        <p class="fbb-left">© 2026 Ambica Internationals. All Rights Reserved.</p>
+        <p class="fbb-right">Designed with 💚 for a better tomorrow.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
